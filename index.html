@@ -162,6 +162,21 @@
     text-align:center;line-height:1;margin:18px 0 0;user-select:none;letter-spacing:.02em;
   }
 
+  /* ---------- demo label + mock confirmation ---------- */
+  .demo{
+    background:var(--ink);color:var(--bone);
+    font-size:11.5px;letter-spacing:.06em;text-align:center;
+    padding:9px var(--pad);
+  }
+  .demo b{
+    font-weight:500;letter-spacing:.24em;font-size:10px;
+    color:#f0dcb6;margin-inline-end:10px;
+  }
+  .mock{border-top:1px solid var(--ink);padding-top:20px}
+  .mock p{margin:0}
+  .mock .mock-t{font-size:clamp(18px,4.8vw,22px);font-weight:300;line-height:1.6}
+  .mock .mock-s{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.85}
+
   .rv{opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
   .slow{transition-duration:1.6s}
@@ -174,6 +189,10 @@
 </style>
 </head>
 <body>
+
+<div class="demo" role="note">
+  <div class="wrap"><b>DEMO</b>صفحة عرض · مطعم افتراضي، مفيش حجز حقيقي</div>
+</div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -307,15 +326,7 @@
       <h2 class="rv">احجز مكانك على السفرة.</h2>
       <p class="rv">بنفتح الحجز لـ ٣٠ يوم قدام. لو اليوم اللي عايزه محجوز، ابعتلنا وإحنا نحطك في قائمة الانتظار.</p>
 
-      <form class="rv" onsubmit="return false;">
-        <div class="field">
-          <label for="name">الاسم</label>
-          <input id="name" type="text" placeholder="اسمك بالكامل" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="phone">الموبايل</label>
-          <input id="phone" type="tel" placeholder="٠١٠ ٠٠٠٠ ٠٠٠٠" inputmode="tel" autocomplete="tel">
-        </div>
+      <form class="rv" id="demo-form" onsubmit="return false;">
         <div class="field">
           <label for="guests">عدد الأفراد</label>
           <select id="guests">
@@ -327,7 +338,12 @@
         </div>
         <button class="submit" type="submit">اطلب حجز</button>
       </form>
-      <p class="note rv">بنأكد كل حجز على التليفون خلال ٢٤ ساعة. الحجز بيبقى مؤكد بعد التأكيد بس.</p>
+
+      <div class="mock" id="demo-ack" role="status" aria-live="polite" hidden>
+        <p class="mock-t">طلبك وصل.</p>
+        <p class="mock-s">دي نسخة عرض من الموقع، فمفيش حجز حقيقي اتسجل، ومفيش أي بيانات اتبعتت أو اتخزنت.</p>
+      </div>
+      <p class="note rv">دي صفحة عرض للتصميم — مفيش حجز حقيقي بيتعمل من هنا.</p>
     </div>
   </section>
 </main>
@@ -341,7 +357,7 @@
       </div>
       <div>
         <h4>Contact</h4>
-        <a href="tel:+2030000000">٠٣&nbsp;٠٠٠&nbsp;٠٠&nbsp;٠٠</a><br>
+        <span>٠٣&nbsp;٠٠٠&nbsp;٠٠&nbsp;٠٠</span><br>
         <a href="#">hello@sofra.eg</a>
       </div>
       <div>
@@ -363,6 +379,16 @@
     el.style.transitionDelay = (Math.min(i, 5) * 70) + 'ms';
     io.observe(el);
   });
+
+  var demoForm = document.getElementById('demo-form');
+  var demoAck = document.getElementById('demo-ack');
+  if (demoForm && demoAck) {
+    demoForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      demoForm.hidden = true;
+      demoAck.hidden = false;
+    });
+  }
 </script>
 </body>
 </html>
